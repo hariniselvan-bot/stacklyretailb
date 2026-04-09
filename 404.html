@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Stackly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #f97316;
+            --accent-light: #fb923c;
+            --secondary: #14b8a6;
+            --secondary-light: #2dd4bf;
+            --bg: #f8fafc;
+            --bg-dark: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            --gradient-2: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-accent: 0 10px 40px rgba(249, 115, 22, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--gradient-hero); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; overflow: hidden; position: relative; }
+
+        /* Background Animation */
+        .bg-animation { position: absolute; inset: 0; overflow: hidden; }
+        .bg-animation::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.08) 0%, transparent 50%); }
+        .particles { position: absolute; inset: 0; pointer-events: none; }
+        .particle { position: absolute; width: 6px; height: 6px; background: rgba(249, 115, 22, 0.3); border-radius: 50%; animation: float 6s ease-in-out infinite; }
+        .particle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 20%; left: 80%; animation-delay: 1s; background: rgba(20, 184, 166, 0.3); }
+        .particle:nth-child(3) { top: 60%; left: 15%; animation-delay: 2s; }
+        .particle:nth-child(4) { top: 80%; left: 70%; animation-delay: 3s; background: rgba(20, 184, 166, 0.3); }
+        .particle:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; } 50% { transform: translateY(-30px) scale(1.2); opacity: 0.6; } }
+
+        /* Error Container */
+        .error-container { position: relative; z-index: 1; text-align: center; max-width: 600px; }
+
+        /* Logo */
+        .logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 40px; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; border-radius: 12px; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .logo-text { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); }
+
+        /* Error Code */
+        .error-code { font-family: 'Poppins', sans-serif; font-size: clamp(120px, 20vw, 180px); font-weight: 800; line-height: 1; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0; animation: shimmer 3s linear infinite; background-size: 200% auto; }
+        @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+        /* Error Illustration */
+        .error-illustration { width: 150px; height: 150px; margin: -30px auto 30px; }
+        .error-illustration svg { width: 100%; height: 100%; }
+        .gear { animation: rotate 10s linear infinite; transform-origin: center; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Error Content */
+        .error-title { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+        .error-message { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 40px; max-width: 450px; margin-left: auto; margin-right: auto; }
+
+        /* Action Buttons */
+        .error-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+        .btn-primary { padding: 16px 32px; background: var(--gradient-1); color: var(--white); text-decoration: none; font-size: 15px; font-weight: 600; border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-accent); }
+        .btn-outline { padding: 16px 32px; background: transparent; color: var(--white); text-decoration: none; font-size: 15px; font-weight: 600; border-radius: 12px; display: inline-flex; align-items: center; gap: 10px; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease; cursor: pointer; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+        /* Search Box */
+        .search-box { max-width: 400px; margin: 0 auto; position: relative; }
+        .search-box input { width: 100%; padding: 16px 20px 16px 50px; border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; font-size: 15px; background: rgba(255,255,255,0.1); color: var(--white); transition: all 0.3s ease; }
+        .search-box input::placeholder { color: rgba(255,255,255,0.5); }
+        .search-box input:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.15); }
+        .search-box svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: rgba(255,255,255,0.5); }
+
+        /* Quick Links */
+        .quick-links { margin-top: 40px; }
+        .quick-links-title { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .quick-links-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .quick-link { padding: 10px 20px; background: rgba(255,255,255,0.1); border-radius: 50px; font-size: 14px; color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; }
+        .quick-link:hover { background: var(--accent); color: var(--white); }
+
+        @media (max-width: 640px) {
+            .error-actions { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Error Container -->
+    <div class="error-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+            <img src="image/logo.png" alt="Stackly Logo" class="logo-icon">
+            <span class="logo-text">Stackly</span>
+        </a>
+
+        <!-- Error Code -->
+        <div class="error-code">404</div>
+
+        <!-- Error Illustration -->
+        <div class="error-illustration">
+            <svg viewBox="0 0 150 150" fill="none">
+                <circle cx="75" cy="75" r="60" stroke="rgba(249,115,22,0.3)" stroke-width="2"/>
+                <g class="gear">
+                    <circle cx="75" cy="75" r="25" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                    <path d="M75 35v15M75 100v15M35 75h15M100 75h15M47 47l10.6 10.6M92.4 92.4l10.6 10.6M47 103l10.6-10.6M92.4 57.6l10.6-10.6" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <text x="75" y="82" text-anchor="middle" font-family="Poppins" font-size="24" font-weight="700" fill="var(--accent)">?</text>
+            </svg>
+        </div>
+
+        <!-- Error Content -->
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-message">Oops! The page you're looking for seems to have vanished into thin air. It might have been moved, deleted, or never existed.</p>
+
+        <!-- Action Buttons -->
+        <div class="error-actions">
+            <a href="index.html" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Back to Home
+            </a>
+            <button class="btn-outline" onclick="history.back()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Go Back
+            </button>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search for pages, articles, or help...">
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <p class="quick-links-title">Popular Pages</p>
+            <div class="quick-links-list">
+                <a href="index.html" class="quick-link">Home</a>
+                <a href="service.html" class="quick-link">Services</a>
+                <a href="about.html" class="quick-link">About</a>
+                <a href="blog.html" class="quick-link">Blog</a>
+                <a href="contact.html" class="quick-link">Contact</a>
+                <a href="login.html" class="quick-link">Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
